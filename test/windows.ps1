@@ -60,3 +60,4 @@ Start-Sleep 3
 Check 'second copy exits' $second.HasExited ''
 Stop-Process $p
 if ($bad) { "$bad failed"; exit 1 }
+exit 0 # curl above is cut off by its time limit on purpose; do not pass its code on
