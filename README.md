@@ -10,7 +10,7 @@
 
 ## Как начать
 
-1. Скачайте `PC-Pulse.exe` на странице [Releases](../../releases/latest) и запустите. Установка не нужна. Подходит 64-битная Windows 10 или 11.
+1. Скачайте **[PC-Pulse.exe](../../raw/main/download/PC-Pulse.exe)** и запустите. Установка не нужна. Подходит 64-битная Windows 10 или 11.
 2. Если Windows спросит про доступ к сети, разрешите его для **частных сетей**.
 3. Откроется страница с QR-кодом. Наведите на него камеру iPhone и откройте ссылку в Safari. Телефон должен быть в той же сети, что и компьютер.
 4. В Safari: «Поделиться» → «На экран „Домой“». Дальше графики открываются значком, без адресной строки.
@@ -56,6 +56,6 @@
 
 Нужен Go 1.26:
 
-    go build -trimpath -ldflags "-s -w -H windowsgui" -o PC-Pulse.exe .
+    go build -trimpath -ldflags "-s -w -H windowsgui" -o download/PC-Pulse.exe .
 
-Посмотреть страницу без Windows: `go run . -demo -headless`. Каждая сборка на GitHub проверяет показания на настоящей Windows ([test/windows.ps1](test/windows.ps1)). Источники данных описаны в [docs/SOURCES.md](docs/SOURCES.md).
+Посмотреть страницу без Windows: `go run . -demo -headless`. При каждом изменении GitHub проверяет сборку и файл из `download` на настоящей Windows ([test/windows.ps1](test/windows.ps1)). Источники данных описаны в [docs/SOURCES.md](docs/SOURCES.md).

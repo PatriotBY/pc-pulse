@@ -1,6 +1,8 @@
 # Runs the finished program and compares its readings with what Windows says.
+param([string]$File = 'dist/PC-Pulse.exe')
 $ErrorActionPreference = 'Stop'
-$exe = (Resolve-Path dist/PC-Pulse.exe).Path
+$exe = (Resolve-Path $File).Path
+"$File  SHA256 $((Get-FileHash $exe).Hash)"
 $script:bad = 0
 function Check($name, $ok, $info) {
   if ($ok) { "PASS  $name  $info" } else { "FAIL  $name  $info"; $script:bad++ }
@@ -38,6 +40,7 @@ Check 'no software adapter' (-not (@($s.gpus).name -match 'Basic Render')) ''
 
 # The program as a user starts it, with its tray icon, read over the network address.
 $cfg = Join-Path $env:TEMP 'pcp-config.json'
+Remove-Item $cfg -ErrorAction Ignore
 $p = Start-Process $exe "-autostart -config `"$cfg`"" -PassThru
 Start-Sleep 5
 Check 'keeps running' (-not $p.HasExited) ''
