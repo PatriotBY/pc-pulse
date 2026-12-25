@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PC Pulse: подключить телефон</title>
+<style>
+body{margin:0;background:#1a1a1a;color:#f2f2f2;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:28px;font-weight:600;margin:0 0 24px}
+.row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+img{width:280px;height:280px;border-radius:8px;display:block;background:#fff}
+ol{flex:1;min-width:260px;margin:0;padding-left:22px}li{margin-bottom:12px}
+code{user-select:all;overflow-wrap:anywhere;color:#a9cbf5;font-size:14px}
+details{margin-top:20px;border-top:1px solid #3a3a3a;padding-top:14px}summary{cursor:pointer}
+details img{width:200px;height:200px;margin:14px 0 8px}
+.note{color:#b8b8b8;margin-top:28px}
+</style>
+<main>
+<h1>Подключить телефон</h1>
+{{with .}}{{with index . 0}}
+<div class="row">
+<img src="{{.QR}}" alt="QR-код со ссылкой">
+<ol>
+<li>Подключите iPhone к той же сети Wi‑Fi, что и компьютер.</li>
+<li>Наведите камеру на QR-код и откройте ссылку в Safari.</li>
+<li>Нажмите «Поделиться», затем «На экран „Домой“». Дальше графики открываются значком.</li>
+</ol>
+</div>
+<p><code>{{.URL}}</code></p>
+{{end}}
+{{range $i, $a := .}}{{if $i}}
+<details><summary>Не открывается? {{$a.Label}}</summary><img src="{{$a.QR}}" alt="QR-код со ссылкой"><code>{{$a.URL}}</code></details>
+{{end}}{{end}}
+{{end}}
+<p class="note">Ссылка содержит личный ключ: не показывайте её посторонним. Любой, у кого она есть, увидит графики, пока находится в вашей сети. Если Windows спросит про доступ к сети, разрешите его для частных сетей.</p>
+</main>
+</html>

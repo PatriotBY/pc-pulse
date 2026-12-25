@@ -1,0 +1,35 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet . ; if ($LASTEXITCODE) { exit 1 }; go test .
+      - name: Build
+        env:
+          CGO_ENABLED: 0
+        run: go build -trimpath -ldflags "-s -w -H windowsgui" -o dist/PC-Pulse.exe .
+      - name: Check the readings on real Windows
+        run: ./test/windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PC-Pulse
+          path: dist/PC-Pulse.exe
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME dist/PC-Pulse.exe --title "PC Pulse $env:GITHUB_REF_NAME" --notes-file docs/release.md
