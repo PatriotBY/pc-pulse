@@ -34,6 +34,7 @@ Check 'disks' (@($s.disks).Count -eq $disk.Count) "$(@($s.disks).Count) / $($dis
 Check 'disk size and model' ($s.disks[0].size -gt 1GB -and $s.disks[0].model) $s.disks[0].model
 Check 'disk writes are seen' ((@($s.disks) | Measure-Object write -Sum).Sum -gt 1MB) (@($s.disks) | Measure-Object write -Sum).Sum
 Check 'network' (@($s.nets).Count -ge 1 -and $s.nets[0].ipv4) $s.nets[0].desc
+Check 'no software adapter' (-not (@($s.gpus).name -match 'Basic Render')) ''
 
 # The program as a user starts it, with its tray icon, read over the network address.
 $cfg = Join-Path $env:TEMP 'pcp-config.json'

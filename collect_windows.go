@@ -466,7 +466,8 @@ func adapters() (out []adapter) {
 		r := comCall(a, 10, uintptr(unsafe.Pointer(&d)))
 		comCall(a, 2)
 		const softwareAdapter = 2
-		if int32(r) < 0 || d.flags&softwareAdapter != 0 {
+		basicRender := d.vendor == 0x1414 && d.device == 0x8c // not always flagged as software
+		if int32(r) < 0 || d.flags&softwareAdapter != 0 || basicRender {
 			continue
 		}
 		g := adapter{luid: d.luid, name: windows.UTF16ToString(d.description[:]), ded: uint64(d.dedVideo), shr: uint64(d.sharedSystem)}
